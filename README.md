@@ -14,24 +14,44 @@ Dependency-free — only `using Godot` and `System`.
 | `WfcSolver.cs` | `IWfcGrid`, `WfcSettings`, `WfcSolver` — the algorithm, engine-independent. |
 | `WfcMapGenerator.cs` | `[Tool] GridMap` node — the inspector workflow. |
 | `Log.cs` | Minimal `GD.PushWarning` shim, tagged `[WfcKit]`. |
+| `KitLive.cs` | Prints the `[WfcKit] live` marker once per process. |
 
 ## Install
 
-The repository is private, so whoever installs it needs access to
-`repo.billbert.co`.
-
-As a submodule, if you want `git pull` to bring updates:
-
 ```bash
-git submodule add git@repo.billbert.co:yalt/WfcKit.git addons/WfcKit
+git submodule add git@repo.billbert.co:artifactory/WfcKit.git addons/WfcKit
 ```
 
-Or copy the folder into `res://addons/WfcKit/`. There is no build step and no
-dependencies, so a plain copy works exactly as well and is easier to edit in
-place — which the porting caveats below assume you may want to.
+Submodule only: do not copy or edit the kit's files. If you already committed the
+folder inline, `git rm -r --cached addons/WfcKit` first; `git submodule add`
+refuses a path that is already in the index.
 
-If you already committed the folder inline, `git rm -r --cached addons/WfcKit`
-first; `git submodule add` refuses a path that is already in the index.
+## Wiring
+
+No autoload. Add a `WfcMapGenerator` node (it is a `GridMap`) to your scene,
+assign its `MeshLibData` and `RuleSet` resources in the Inspector (see The
+workflow), then generate from code:
+
+```csharp
+using Godot;
+using WfcKit;
+
+public partial class LevelBuilder : Node3D
+{
+    public override void _Ready()
+    {
+        var generator = GetNode<WfcMapGenerator>("Level");
+        generator.GenerationLock = false;
+        generator.MapEnd = new Vector3I(16, 2, 16);
+        generator.Seed = 42;   // same seed, same level
+        bool solved = generator.GenerateImmediately();   // prints "[WfcKit] live" once
+        GD.Print(solved ? "level ready" : "no solution, try another seed");
+    }
+}
+```
+
+Running the game prints `[WfcKit] live` once, when the first generation starts
+or the first `WfcSolver` is created.
 
 ## The workflow
 

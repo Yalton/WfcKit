@@ -166,6 +166,7 @@ public partial class WfcMapGenerator : GridMap, IWfcGrid
     /// <summary>Starts a collapse, clearing the area first.</summary>
     public void BeginGeneration()
     {
+        KitLive.Announce();
         _solver = BuildSolver();
         ClearBakedMeshes();
         _solver.Begin();

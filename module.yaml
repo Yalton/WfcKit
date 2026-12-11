@@ -1,0 +1,20 @@
+name: WfcKit
+ecosystem: godot-csharp
+version: 0.1.0
+summary: "Wave function collapse level generation into a GridMap from authored tile rules."
+replaces:
+  - "procedural 3D level generation from tiles"
+  - "wave function collapse"
+  - "seeded, reproducible generated maps"
+  - "tile adjacency rules for a GridMap"
+install: "git submodule add git@repo.billbert.co:artifactory/WfcKit.git addons/WfcKit"
+setup: []
+entry:
+  - "WfcMapGenerator"
+  - "WfcMapGenerator.GenerateImmediately"
+  - "WfcSolver"
+  - "IWfcGrid"
+liveness: "[WfcKit] live"
+docs: README.md
+example: README.md#wiring
+test: "godot --headless --path ../WfcKit.demo -- --smoke"

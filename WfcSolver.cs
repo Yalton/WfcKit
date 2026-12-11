@@ -106,6 +106,7 @@ public sealed class WfcSolver
         IWfcGrid grid, MeshLibDefiner definer, MeshLibRuleSet rules,
         WfcSettings? settings = null, RandomNumberGenerator? rng = null)
     {
+        KitLive.Announce();
         _grid = grid ?? throw new ArgumentNullException(nameof(grid));
         _definer = definer ?? throw new ArgumentNullException(nameof(definer));
         _rules = rules ?? throw new ArgumentNullException(nameof(rules));
